@@ -100,7 +100,9 @@ class Disciple_Tools_CRM {
             add_filter( 'plugin_row_meta', [ $this, 'plugin_description_links' ], 10, 4 );
         }
 
-        require_once( 'dashboard/tiles.php' );
+        if ( class_exists( 'DT_Dashboard_Tile' ) ) {
+            require_once( 'dashboard/tiles.php' );
+        }
 
     }
 

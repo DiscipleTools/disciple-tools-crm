@@ -539,7 +539,9 @@ class Disciple_Tools_CRM_Base extends DT_Module_Base {
     }
 
     public function dt_duplicates_find_types( $types ){
-        $types[] = 'crm';
+        if ( current_user_can( 'dt_all_crm_contacts' ) ) {
+            $types[] = 'crm';
+        }
         return $types;
     }
 

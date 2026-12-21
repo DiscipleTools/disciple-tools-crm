@@ -29,6 +29,9 @@ class Contacts_Tile extends DT_Dashboard_Tile
             'limit' => 20,
             'dt_recent' => true
         ], true );
+        if ( is_wp_error( $new_contacts ) || is_wp_error( $recent_contacts ) ) {
+            return;
+        }
 
         ?>
         <style>
