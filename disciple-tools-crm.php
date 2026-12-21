@@ -5,7 +5,7 @@
  * Description: Turn D.T into a CRM
  * Text Domain: disciple-tools-crm
  * Domain Path: /languages
- * Version: 2023.04.14.1
+ * Version: 2026.12.21
  * Author name: Disciple.Tools
  * Author URI: https://github.com/DiscipleTools
  * GitHub Plugin URI: https://github.com/DiscipleTools/disciple-tools-crm
