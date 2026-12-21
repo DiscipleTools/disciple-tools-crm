@@ -76,15 +76,6 @@ class Disciple_Tools_CRM {
     }
 
     private function __construct() {
-        $is_rest = dt_is_rest();
-        /**
-         * @todo Decide if you want to use the REST API example
-         * To remove: delete this following line and remove the folder named /rest-api
-         */
-        if ( $is_rest && strpos( dt_get_url_path(), 'disciple_tools_crm_template' ) !== false ) {
-            require_once( 'rest-api/rest-api.php' ); // adds starter rest api class
-        }
-
         require_once( 'post-type/loader.php' ); // add starter post type extension to Disciple.Tools system
 
 
@@ -100,7 +91,9 @@ class Disciple_Tools_CRM {
             add_filter( 'plugin_row_meta', [ $this, 'plugin_description_links' ], 10, 4 );
         }
 
-        require_once( 'dashboard/tiles.php' );
+        if ( class_exists( 'DT_Dashboard_Tile' ) ) {
+            require_once( 'dashboard/tiles.php' );
+        }
 
     }
 
@@ -247,6 +240,9 @@ if ( ! function_exists( 'disciple_tools_crm_hook_admin_notice' ) ) {
 if ( !function_exists( 'dt_hook_ajax_notice_handler' ) ){
     function dt_hook_ajax_notice_handler(){
         check_ajax_referer( 'wp_rest_dismiss', 'security' );
+        if ( !current_user_can( 'manage_dt' ) ){
+            wp_send_json_error( null, 403 );
+        }
         if ( isset( $_POST['type'] ) ){
             $type = sanitize_text_field( wp_unslash( $_POST['type'] ) );
             update_option( 'dismissed-' . $type, true );

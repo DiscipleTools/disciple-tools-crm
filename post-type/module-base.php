@@ -375,18 +375,33 @@ class Disciple_Tools_CRM_Base extends DT_Module_Base {
     //filter at the start of post update
     public function dt_post_update_fields( $fields, $post_type, $post_id ){
         if ( $post_type === $this->post_type ){
-            // execute your code here
-            dt_write_log( __METHOD__ );
+            $fields = self::sanitize_subassigned_meta( $fields );
         }
         return $fields;
     }
 
-
+    // the theme stores connection meta raw and the list table renders it as HTML
+    private static function sanitize_subassigned_meta( $fields ){
+        if ( !isset( $fields['subassigned']['values'] ) || !is_array( $fields['subassigned']['values'] ) ){
+            return $fields;
+        }
+        foreach ( $fields['subassigned']['values'] as $index => $value ){
+            if ( isset( $value['meta'] ) && is_array( $value['meta'] ) ){
+                foreach ( $value['meta'] as $meta_key => $meta_value ){
+                    $fields['subassigned']['values'][$index]['meta'][$meta_key] = is_scalar( $meta_value ) ? str_replace( '"', "'", sanitize_text_field( $meta_value ) ) : '';
+                }
+            }
+        }
+        return $fields;
+    }
 
     // filter at the start of post creation
     public function dt_post_create_fields( $fields, $post_type ){
         if ( $post_type === $this->post_type && !isset( $fields['type'] ) ){
             $fields['type'] = 'crm';
+        }
+        if ( $post_type === $this->post_type ){
+            $fields = self::sanitize_subassigned_meta( $fields );
         }
         return $fields;
     }
@@ -524,7 +539,9 @@ class Disciple_Tools_CRM_Base extends DT_Module_Base {
     }
 
     public function dt_duplicates_find_types( $types ){
-        $types[] = 'crm';
+        if ( current_user_can( 'dt_all_crm_contacts' ) ) {
+            $types[] = 'crm';
+        }
         return $types;
     }
 
