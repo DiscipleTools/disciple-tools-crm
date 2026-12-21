@@ -19,5 +19,9 @@ add_filter( 'dt_dashboard_tiles', function ( $tiles ) {
     if ( isset( $tiles['DT_Dashboard_Plugin_Personal_Benchmarks'] ) ) {
         unset( $tiles['DT_Dashboard_Plugin_Personal_Benchmarks'] );
     }
+    // the email tile lists emails from every contact
+    if ( isset( $tiles['dups_tile'] ) && !current_user_can( 'dt_all_access_contacts' ) ) {
+        unset( $tiles['dups_tile'] );
+    }
     return $tiles;
 } );
